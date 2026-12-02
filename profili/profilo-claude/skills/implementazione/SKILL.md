@@ -79,11 +79,15 @@ La scelta dell'utente **non** è un "procedi": anche qui non si modifica nessun 
    - se sposti o rinomini file, elenca anche gli import da aggiornare
    - il passo segue solo l'opzione scelta: niente nuove alternative
 
-3. `## RISCHI`: cosa può rompersi o peggiorare **con questo passo**, concreto e verificato, niente rischi ipotetici.
+3. `## RISCHI`: cosa può rompersi o peggiorare **con questo passo**, concreto e verificato, niente rischi ipotetici. Scritta per un utente che **non legge il codice** e deve decidere se dire "procedi".
 
-   - ogni rischio con 🟡 se lieve o 🔴 se alto, e dove guardare (nomeFile:riga)
-   - cosa viene toccato indirettamente (altre schermate, test, import)
-   - come verificherai che non si sia rotto nulla
+   - la prima riga è sempre il **Verdetto** in grassetto: 🟢 nessun rischio per l'app, puoi dire procedi · 🟡 procedi ma da provare subito sul telefono · 🔴 fermati, prima ne parliamo
+   - se non c'è nessun rischio per l'app, scrivi solo il verdetto 🟢 e una riga sul perché (es. "è solo un log temporaneo"), niente elenco di rischi
+   - per ogni rischio reale (max 3 voci): **Cosa vede l'utente** se va storto (in parole semplici, mai gergo), **Cosa fai tu** per accorgertene (azioni sul telefono) e, per i 🟡/🔴, **Se non funziona** (come si annulla il passo)
+   - vietato il gergo nel corpo (es. "funzione nativa", "bytecode", "stack", "race condition"): se serve un dettaglio tecnico va in una riga finale `**Dettaglio tecnico** (solo se ti serve):`, con nomeFile:riga
+   - cosa viene toccato indirettamente (altre schermate, test, import) si scrive solo se cambia ciò che l'utente deve provare
+   - rumore innocuo (righe in più nei test, log temporanei) non è un rischio: al massimo una nota ⚠️ "da ricordare"
+   - per i passi 🔴 aggiungi in cima il consiglio di fare un commit prima di procedere, così c'è un punto di ritorno
 
 Chiudi con `---` e `## DOMANDA`: "Vuoi la spiegazione del passo 1 (`/spiegazione`) o scrivi **procedi** per applicarlo?" Poi fermati e attendi.
 

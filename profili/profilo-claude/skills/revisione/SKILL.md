@@ -25,9 +25,19 @@ L'utente ha perso il filo del codice. La revisione gli restituisce il quadro com
 
 Sola lettura: non modificare mai file.
 
+## Perimetro
+
+La revisione riguarda **solo i file toccati dall'ultima implementazione** (ultimo passo o gruppo di passi di `/implementazione`, oppure il `git diff` se non c'è altro). Non è una revisione del progetto.
+
+- PROBLEMI e RISCHI contano solo se **causati o peggiorati** da quelle modifiche
+- i chiamanti e le funzioni richiamate si leggono **solo per capire** l'effetto della modifica, non per giudicarli
+- un difetto vecchio trovato per caso non diventa un problema: va in `## ALTRO NOTATO`
+- il perimetro si allarga **solo** se l'utente passa un argomento esplicito (un file, un tema, "tutto il progetto")
+- se il perimetro non è chiaro (diff vuoto, chat senza implementazioni), chiedilo invece di scorrere il progetto
+
 ## Fonti da rileggere
 
-Rileggi TUTTO prima di rispondere, senza fidarti della memoria della chat:
+Rileggi tutto **il perimetro** prima di rispondere, senza fidarti della memoria della chat:
 
 - le richieste esplicite dell'utente in questa conversazione (anche le correzioni e i cambi di idea: vale l'ultima versione)
 
@@ -45,6 +55,10 @@ Se è stato dato un argomento, restringi la revisione a quella parte. Se non c'�
 
 Una sezione `##` per fase, in quest'ordine.
 
+La risposta si apre con `## VERDETTO`: una riga in grassetto, scritta per chi non legge il codice. 🟢 il lavoro è a posto, puoi proseguire · 🟡 funziona ma ci sono cose da sistemare · 🔴 c'è un problema grave da correggere prima di proseguire. Sotto, una riga che dice quante voci ci sono per categoria (es. "1 problema, 2 rischi, 0 pulizia").
+
+Tetto: **max 5 voci per sezione** (PROBLEMI, RISCHI, CLEAN CODE), le più gravi. Se ce ne sono di più, dillo in una riga e mostra le altre solo se l'utente le chiede.
+
 1. `## COSA ABBIAMO FATTO`: la parte principale, nel dettaglio.
 
    - un `### 📄 nomefile` per ogni file modificato o creato (nome in grassetto, link al file)
@@ -54,7 +68,7 @@ Una sezione `##` per fase, in quest'ordine.
    - infine un flusso con frecce, dall'azione dell'utente al risultato
    - requisiti della richiesta non rispettati: non vanno qui, vanno in PROBLEMI
 
-2. `## PROBLEMI`: tutti i difetti **già presenti** nel codice, ordinati per gravità (prima i 🔴, poi i 🟡).
+2. `## PROBLEMI`: i difetti **presenti nel perimetro e causati o peggiorati dalle modifiche**, ordinati per gravità (prima i 🔴, poi i 🟡).
 
    - 🔴 grave (bug, crash, sicurezza, perdita di dati, requisito della richiesta non rispettato), 🟡 lieve (caso limite, fragilità, incoerenza con le convenzioni)
    - ogni voce ha un codice: `P1`, `P2`... (il numero riparte da 1 in ogni categoria), scritto nel sottotitolo: `### 🔴 P1. NOME PROBLEMA` (nome max 3 parole)
@@ -78,7 +92,13 @@ Una sezione `##` per fase, in quest'ordine.
    - codici `CC1`, `CC2`...; stesso formato dei PROBLEMI, con `Correzione suggerita:` a parole
    - se è tutto pulito, dillo senza inventare
 
-5. `## TEST DA FARE`: solo i test manuali **non ancora elencati** da `/implementazione` in questa chat.
+5. `## ALTRO NOTATO`: solo se, leggendo il perimetro, hai visto per caso difetti **già presenti e non legati alle modifiche**.
+
+   - max 3 righe, una per difetto: `nomeFile:riga` + cosa non va, in parole semplici
+   - **niente codici P/R/CC**, niente riquadri di codice, niente correzione: sono solo segnalazioni
+   - non cercarli apposta: se non ne hai visti, la sezione non c'è
+
+6. `## TEST DA FARE`: solo i test manuali **non ancora elencati** da `/implementazione` in questa chat.
 
    - stesso formato dei test di `/implementazione`: `### N. NOME TEST` (max 3 parole), con **Passaggi** (numerati, uno per riga), **Controlla**, **Atteso** (✅)
    - includi i test per i casi dei PROBLEMI e dei RISCHI trovati, citando il codice della voce (es. "dopo la correzione di P1")

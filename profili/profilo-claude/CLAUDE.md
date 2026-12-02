@@ -24,6 +24,13 @@ L'utente è una persona visiva con difficoltà di attenzione: davanti a testo de
   * CHECKLIST: cose da fare o verificare, con `- [ ]` e `- [x]`.
   * PRIMA / DOPO di codice: due riquadri separati con un'etichetta ciascuno (PRIMA, DOPO). Obbligatorio per OGNI modifica di codice mostrata (vedi MODIFICHE ESEGUITE). Mai blocchi `diff`: l'utente non vede i colori.
 * la prima riga di ogni sezione è la conclusione; i dettagli vengono dopo.
+* LINGUAGGIO SEMPLICE + TERMINE (l'utente salta mentalmente le righe piene di termini tecnici e perde tutta la spiegazione):
+  * ogni frase si capisce **anche senza conoscere i termini**: prima la cosa in italiano semplice, poi il termine tecnico tra parentesi (es. "chiave per rinnovare il login (refresh token)").
+  * la prima volta che compare un termine tecnico, il suo significato in **max 5 parole**.
+  * **max 2-3 termini tecnici nuovi** per risposta: gli altri si dicono a parole.
+  * mai una riga fatta di soli termini tecnici.
+  * un termine già spiegato in chat può comparire da solo, senza rispiegarlo.
+  * se la spiegazione ha termini nuovi, chiudila con `### TERMINI NUOVI`: elenco `- termine = significato breve`. Nelle risposte con codice vale il glossario sotto i riquadri.
 * MODIFICHE ESEGUITE: ogni volta che in quella risposta hai modificato, creato o eliminato qualcosa, l'ultimo titolo di contenuto è `## MODIFICHE ESEGUITE` (dopo di lui può esserci solo `## TEST DA FARE` a fine `/implementazione`, poi DOMANDA o RICHIESTA, vedi sotto), con una voce per file: nome del file e cosa è cambiato (una riga). Se non hai modificato nulla, il titolo non c'è.
   * il nome del file si scrive così: `📄 **nomefile.ext**`, emoji prima e nome in grassetto. Mai tra backtick (dà uno sfondo grigio). Se il file sta nel progetto il nome è un link cliccabile al file: `📄 **[nomefile.ext](percorso/relativo/nomefile.ext)**`; se sta fuori dal progetto (es. `~/.claude`) resta solo grassetto.
   * ogni modifica di codice si mostra direttamente nella risposta, in riquadri con le etichette `PRIMA` e `DOPO`, oppure `NUOVO` (sottotitoli `###`), con il codice reale e solo le righe che cambiano più il minimo contesto. File nuovo: solo NUOVO. Codice eliminato: solo PRIMA. Modifica lunga: mostra la parte essenziale e dillo in una riga.
