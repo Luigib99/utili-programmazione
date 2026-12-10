@@ -159,6 +159,7 @@
   //LINGUAGGI
   "css.enabledLanguages": ["html"],
   "markdown.updateLinksOnFileMove.enabled": "prompt",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
   "json.schemas": [],
 
   //VARIE
@@ -166,6 +167,8 @@
   "http.systemCertificatesNode": true,
   "jdk.telemetry.enabled": false,
   "claudeCode.hideOnboarding": true,
+  "claudeCode.focusView": true,
+  "diffEditor.ignoreTrimWhitespace": false,
   "geminicodeassist.outlines.automaticOutlineGeneration": true
 
   
