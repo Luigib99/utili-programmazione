@@ -25,13 +25,17 @@ Una sezione `##` per ogni passo del piano, nello stesso ordine. In ogni passo:
 
 1. **COSA FA**: una riga, la conclusione.
 
-2. **ELEMENTI**: un punto per ogni elemento del codice (funzione, hook, variabile, costante, import), formato `- elemento = cosa fa`.
+2. **CONCETTI**: i concetti che servono a capire il codice (es. stream, Promise, `async`), ognuno in 1-2 righe, prima del codice. Se non ce ne sono, la sezione non c'è.
 
-3. **ORIGINE**: per ogni elemento dichiara di che tipo è, con la tabella sotto.
+3. **PEZZI**: il codice del passo, con il nome del file in grassetto, diviso in pezzi di circa 5-15 righe nell'ordine in cui è scritto. Per ogni pezzo:
 
-4. **PERCHÉ QUI**: perché serve in questo punto e cosa si rompe senza.
+   - sottotitolo `### PEZZO N: NOME` (nome max 3 parole)
+   - riquadro con il codice reale
+   - **RIGA PER RIGA**: ogni riga o gruppo di righe, cosa fa e perché è scritta così; nessuna riga saltata
 
-5. Il codice del passo, in riquadro, con il nome del file in grassetto sopra.
+4. **ELEMENTI**: per ogni funzione, oggetto o metodo usato, formato `- elemento = cosa fa davvero · riceve (tipo) → restituisce (tipo) · origine`. L'origine è una di quelle della tabella sotto.
+
+5. **PERCHÉ QUI**: perché serve in questo punto e cosa si rompe senza.
 
 ## Origine degli elementi
 
@@ -54,9 +58,11 @@ Per OGNI funzione o metodo richiamato indica una sola di queste origini:
 
 - Segui il FORMATO RISPOSTE del CLAUDE.md globale (titoli `##`, `---` tra le sezioni, un'idea per riga, grassetto, flussi con frecce).
 
-- Un punto per elemento: mai paragrafi.
+- Una idea per riga, ma senza accorciare saltando elementi o righe: ogni cosa deve capirsi senza conoscere già l'API.
 
-- I concetti teorici non si spiegano: accennali e rimanda a `/insegnante` ("posso approfondire X").
+- Le metafore (tubo, armadio) solo come aiuto in più, mai al posto della spiegazione vera.
+
+- Prova del junior: se una frase si capisce solo conoscendo già quell'API, riscrivila.
 
 - Se una cosa non è nel codice, dillo invece di inventarla.
 

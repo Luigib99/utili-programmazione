@@ -114,8 +114,6 @@ Chiudi con `---`. Se hai trovato problemi, rischi o voci di clean code da correg
 
 - se la richiesta dell'utente era sbagliata o rischiosa, segnalalo chiaramente
 
-- i concetti teorici non si spiegano: accennali e rimanda a `/insegnante`
-
 - se l'utente contesta una voce (P, R o CC), valuta: se ha ragione ritira la segnalazione, altrimenti spiega perché resta
 
 - non modificare mai file, nemmeno se l'utente scrive "procedi": rimanda a `/implementazione`

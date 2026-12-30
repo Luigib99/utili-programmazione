@@ -21,6 +21,7 @@ L'utente non legge molte modifiche pesanti insieme: le implementazioni si fanno 
 
 - ogni passo è la **più piccola modifica** che lascia il progetto funzionante (compila, si avvia, il resto dell'app non cambia comportamento).
 - un passo = un'idea sola, pochi file, poche righe. Se un passo ha più di ~3 file o ~40 righe cambiate, spezzalo.
+- mai un file intero o una funzione lunga in un solo passo: si costruisce a blocchi, un blocco per passo (es. prima l'intestazione e il primo blocco, poi i successivi), così ogni spiegazione resta breve. Il progetto resta funzionante perché i blocchi nuovi non sono ancora collegati.
 - ordine tipico: prima le basi che non cambiano nulla di visibile (tipi, service, funzioni nuove non ancora usate), poi il collegamento, poi la parte visibile, poi la pulizia.
 - mai mostrare né applicare più di un passo per volta.
 
@@ -75,7 +76,14 @@ La scelta dell'utente **non** è un "procedi": anche qui non si modifica nessun 
    - poi un `### DOVE` con l'albero delle cartelle (`├──` `└──`) con ogni file toccato in questo passo e `modificato` o `nuovo`
    - poi un sottotitolo `### 📄 nomefile.ext` per ogni file (nome in grassetto, link al file se sta nel progetto)
    - per ogni file: cosa cambia in una riga, poi i riquadri `PRIMA` e `DOPO` con il codice reale, completo, rispettando le REGOLE SEMANTICHE del CLAUDE.md globale. File nuovo: solo `NUOVO`. Codice eliminato: solo PRIMA
-   - sotto ogni riquadro (PRIMA, DOPO, NUOVO): una riga che dice **cosa fa effettivamente** quel cambiamento (cosa succede in più, in meno o diversamente a runtime, visto dall'app o dall'utente; non la ripetizione del codice) e il glossario senza titolo, un elenco puntato `- termine = cosa fa` (vedi MODIFICHE ESEGUITE nel CLAUDE.md globale)
+   - il codice di DOPO e NUOVO si divide in **PEZZI**: blocchi di circa 5-15 righe con un solo compito. Per ogni pezzo: sottotitolo `#### PEZZO N: NOME` (nome max 3 parole), riquadro con il codice reale, poi la spiegazione per un junior developer:
+     - **cosa fa a runtime**, visto dall'app o dall'utente
+     - per ogni funzione, oggetto o metodo usato: cosa fa davvero, cosa riceve (tipo) e cosa restituisce (tipo)
+     - per ogni riga: cosa fa e perché è scritta così; nessuna riga saltata, test compresi (descrivi anche describe, it, expect e simili la prima volta che compaiono). Si salta solo una riga fatta di sole parentesi di chiusura.
+     - **perché serve qui** e cosa si rompe senza
+     - i concetti necessari a capirlo (es. stream, Promise, `async`) si spiegano in 1-2 righe dove compaiono
+     - le metafore solo come aiuto in più, mai al posto della spiegazione vera
+   - per il riquadro PRIMA basta dire cosa faceva quel codice
    - se sposti o rinomini file, elenca anche gli import da aggiornare
    - il passo segue solo l'opzione scelta: niente nuove alternative
 
@@ -99,7 +107,7 @@ Solo il messaggio "procedi" (o equivalente esplicito) è il via. Una risposta a 
 
 1. applica ESATTAMENTE le modifiche del passo proposto, niente di più, e niente dei passi successivi. Se durante il lavoro scopri che servono modifiche diverse, fermati e descrivile prima di farle.
 2. verifica: esegui lint e test dei file toccati con i comandi del progetto (vedi il CLAUDE.md del progetto) e controlla che non restino import rotti e che il progetto sia ancora funzionante.
-3. rispondi con `## ESITO` (verifica fatta e risultato; se un test fallisce, riportalo con l'output, anche se già falliva prima: verificalo) e `## MODIFICHE ESEGUITE` con una voce per file, i riquadri PRIMA / DOPO / NUOVO, la spiegazione breve e il glossario (elenco `- termine = cosa fa`, senza titolo).
+3. rispondi con `## ESITO` (verifica fatta e risultato; se un test fallisce, riportalo con l'output, anche se già falliva prima: verificalo) e `## MODIFICHE ESEGUITE` con una voce per file e i riquadri PRIMA / DOPO / NUOVO. La spiegazione dei pezzi era già nella proposta: non ripeterla, scrivi solo se qualcosa è cambiato rispetto alla proposta.
 4. se restano passi: mostra `## PASSI RIMASTI` (l'elenco con i fatti spuntati `- [x]` e i restanti `- [ ]`), poi `## PASSO N` (che si apre con `### COSA STIAMO FACENDO`) e `## RISCHI` del passo successivo, e chiudi con "Vuoi la spiegazione del passo N (`/spiegazione`) o scrivi **procedi** per applicarlo?" Ogni passo ha il suo "procedi".
 5. a lavoro finito (nessun passo rimasto), dopo `## MODIFICHE ESEGUITE` aggiungi `## TEST DA FARE`: i test **manuali** che l'utente deve fare per verificare **tutta** l'implementazione (tutti i passi, non solo l'ultimo).
 

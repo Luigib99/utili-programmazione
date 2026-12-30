@@ -18,8 +18,24 @@ function Set-CmdPrefix($p, $onEmpty = $null) {
     }
 }
 
+# SCELTA NUMERATA
+# Mostra le voci numerate e restituisce quella scelta (stringa vuota = scelta non valida).
+function Read-MenuChoice($items) {
+    for ($i = 0; $i -lt $items.Count; $i++) {
+        Write-Host ("{0,3}) {1}" -f ($i + 1), $items[$i])
+    }
+
+    $choice = Read-Host "Numero"
+    if ($choice -match '^\d+$' -and [int]$choice -ge 1 -and [int]$choice -le $items.Count) {
+        return $items[[int]$choice - 1]
+    }
+    return ''
+}
+
 # MENU SCRIPT NPM
 # Elenca gli script del package.json della cartella corrente e restituisce "npm run <scelto>".
+# Prima chiede il gruppo (parola prima dei due punti: dev, build, ...), poi lo script; con un solo
+# gruppo, o un solo script nel gruppo, salta la scelta inutile.
 # Esclude gli hook automatici (postinstall, pre<script>/post<script>, ...) e gli script ios (solo Mac).
 # Se nel progetto c'e' un file .npm-menu (uno script per riga, # per i commenti) mostra solo
 # quelli, nell'ordine del file.
@@ -45,14 +61,16 @@ function Select-NpmScript {
         $names = @($wanted | Where-Object { $names -contains $_ })
     }
 
-    for ($i = 0; $i -lt $names.Count; $i++) {
-        Write-Host ("{0,3}) {1}" -f ($i + 1), $names[$i])
+    $groups = @($names | ForEach-Object { ($_ -split ':')[0] } | Select-Object -Unique)
+    if ($groups.Count -gt 1) {
+        $group = Read-MenuChoice $groups
+        if (-not $group) { return '' }
+        $names = @($names | Where-Object { ($_ -split ':')[0] -eq $group })
+        if ($names.Count -eq 1) { return "npm run $($names[0])" }
     }
 
-    $choice = Read-Host "Numero"
-    if ($choice -match '^\d+$' -and [int]$choice -ge 1 -and [int]$choice -le $names.Count) {
-        return "npm run $($names[[int]$choice - 1])"
-    }
+    $script = Read-MenuChoice $names
+    if ($script) { return "npm run $script" }
     return ''
 }
 
